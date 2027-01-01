@@ -1,0 +1,38 @@
+# Copies a ready stable/15 build from FreeBSD CI into a release of this repository.
+# Nothing is built here. All the work is done by the workflow called below.
+# Start it by hand: Actions > release > Run workflow.
+name: release
+run-name: ${{ inputs.mode }} stable/15 ${{ inputs.arch }} ${{ inputs.commit }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: Architecture
+        type: choice
+        options: [amd64, arm64, arm]
+      commit:
+        description: Full FreeBSD src commit, or latest
+        default: latest
+        required: true
+      mode:
+        description: check = no release, draft = only you see it, publish = public
+        type: choice
+        options: [draft, check, publish]
+      revision:
+        description: Raise it to publish the same commit again
+        default: '1'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: click0/freebsd-kernel-builds/.github/workflows/release.yaml@main
+    with:
+      branch: stable/15
+      arch: ${{ inputs.arch }}
+      commit: ${{ inputs.commit }}
+      mode: ${{ inputs.mode }}
+      revision: ${{ inputs.revision }}
