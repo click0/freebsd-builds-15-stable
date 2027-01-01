@@ -1,0 +1,23 @@
+# Makes a release with links to the latest official stable/15 snapshot on
+# download.freebsd.org. Nothing is copied or built.
+# Start it by hand: Actions > snapshot > Run workflow.
+name: snapshot
+run-name: ${{ inputs.mode }} stable/15 snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check = no release, draft = only you see it, publish = public
+        type: choice
+        options: [draft, check, publish]
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    uses: click0/freebsd-kernel-builds/.github/workflows/snapshot.yaml@main
+    with:
+      branch: stable/15
+      mode: ${{ inputs.mode }}

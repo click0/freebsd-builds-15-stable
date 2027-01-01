@@ -11,3 +11,8 @@ is amd64. Its download folder is an address for installers:
 
 To copy a build from [FreeBSD CI](https://artifact.ci.freebsd.org/snapshot/stable-15/), open
 [Actions > release](https://github.com/click0/freebsd-builds-15-stable/actions/workflows/release.yaml) > Run workflow.
+
+Releases named `snapshot-<date>-<src commit>` hold only links to the official
+[FreeBSD snapshot](https://download.freebsd.org/snapshots/amd64/), which FreeBSD replaces
+with each new one. To make one:
+[Actions > snapshot](https://github.com/click0/freebsd-builds-15-stable/actions/workflows/snapshot.yaml) > Run workflow.
